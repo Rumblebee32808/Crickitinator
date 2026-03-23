@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TeamLegacy Cricket Calculator</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #0f172a;
+        color: #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        color: #38bdf8;
+    }
+
+    p {
+        text-align: center;
+        max-width: 400px;
+        margin-bottom: 20px;
+    }
+
+    .container {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        width: 320px;
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.5em;
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 10px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .timer-btn {
+        background-color: #22c55e;
+        color: white;
+    }
+
+    .fahrenheit {
+        background-color: #f97316;
+        color: white;
+    }
+
+    .celsius {
+        background-color: #3b82f6;
+        color: white;
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 2em;
+        font-weight: bold;
+        min-height: 40px;
+    }
+
+    .error {
+        color: #f87171;
+        font-size: 1.1em;
+    }
+
+    footer {
+        margin-top: 20px;
+        font-size: 0.9em;
+        color: #94a3b8;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>TeamLegacy Cricket Calculator</h1>
+
+<p>
+Count cricket chirps for 15 seconds using the timer below.  
+Enter the number of chirps, then choose Fahrenheit or Celsius.
+</p>
+
+<div class="container">
+
+    <button class="timer-btn" onclick="startTimer()">Start 15s Timer</button>
+
+    <div id="timerDisplay" style="font-size: 2em; margin: 15px 0;">15</div>
+
+    <input type="number" id="chirpsInput" placeholder="Enter chirps">
+
+    <button class="fahrenheit" onclick="calculateTemp('F')">Calculate °F</button>
+    <button class="celsius" onclick="calculateTemp('C')">Calculate °C</button>
+
+    <div id="result" class="result"></div>
+
+</div>
+
+<footer>TeamLegacy Field Science Tool</footer>
+
+<script>
+let timerInterval;
+
+function startTimer() {
+    let timeLeft = 15;
+    const display = document.getElementById("timerDisplay");
+    display.textContent = timeLeft;
+
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        display.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            display.textContent = "Done!";
+        }
+    }, 1000);
+}
+
+function calculateTemp(type) {
+    const input = document.getElementById("chirpsInput").value;
+    const resultDiv = document.getElementById("result");
+
+    if (input === "" || isNaN(input) || input < 0) {
+        resultDiv.innerHTML = "<span class='error'>Please enter a valid chirp count.</span>";
+        return;
+    }
+
+    const chirps = parseFloat(input);
+    let result;
+
+    if (type === "F") {
+        result = chirps + 40;
+        resultDiv.textContent = result.toFixed(1) + " °F";
+    } else {
+        result = (chirps + 40 - 32) * 5 / 9;
+        resultDiv.textContent = result.toFixed(1) + " °C";
+    }
+}
+</script>
+
+</body>
+</html>
